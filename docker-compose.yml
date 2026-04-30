@@ -1,0 +1,23 @@
+services:
+  oracle:
+    image: gvenzl/oracle-free
+    container_name: oracle-clinica
+    ports:
+      - "1521:1521"
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: clinica
+      APP_USER_PASSWORD: clinica
+    volumes:
+      - oracle-clinica-data:/opt/oracle/oradata
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 90s
+
+volumes:
+  oracle-clinica-data:
+    name: oracle-clinica-data
